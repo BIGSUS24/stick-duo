@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Stick Duo</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#222;font-family:system-ui,Roboto,sans-serif;touch-action:none}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;touch-action:none}
+.screen{position:fixed;left:0;top:0;right:0;bottom:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,10,25,.62);color:#fff;text-align:center;padding:8px;overflow:auto}
+.screen.show{display:flex}
+button.h{font-size:4vh;padding:1.3vh 2.4vh;min-width:0;background:rgba(255,255,255,.16);color:#fff;border:2px solid transparent}
+button.h.sel{background:#ffc928;color:#17121f;border-color:#fff}
+#heroT{color:#ffe08a;opacity:1;margin-bottom:1vh}
+h1{font-size:min(11vh,8vw);font-weight:900;font-style:italic;letter-spacing:2px;line-height:1;margin-bottom:2vh}
+h1 b{color:#3b9bff}h1 i{color:#ff4b4b}
+h2{font-size:8vh;margin-bottom:2vh}
+p{font-size:4.6vh;margin:1vh;opacity:.95}
+.row{display:flex;gap:2.5vh;flex-wrap:wrap;justify-content:center;margin:1vh}
+button{border:0;border-radius:2.4vh;background:#fff;color:#17121f;font:800 5.4vh system-ui,Roboto,sans-serif;padding:2.2vh 4.5vh;min-height:48px;min-width:24vh}
+button:active{transform:scale(.95)}
+button.b{background:#2f8bff;color:#fff}button.r{background:#f23d3d;color:#fff}button.s{background:rgba(255,255,255,.18);color:#fff;font-size:4.4vh;padding:1.6vh 3.4vh}
+button.on{background:#ffc928;color:#17121f}
+button:disabled{opacity:.4}
+input{font:700 5vh system-ui;padding:1.6vh 2vh;border-radius:2vh;border:0;width:62vh;min-height:48px;text-align:center;user-select:text;-webkit-user-select:text}
+#ip{font-size:8vh;font-weight:900;color:#ffc928;margin:1vh}
+small{font-size:3.6vh;opacity:.75;max-width:130vh;line-height:1.35}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="screen show" id="menu">
+  <h1><b>STICK</b> <i>DUO</i></h1>
+  <div class="row" id="heroes"></div>
+  <small id="heroT"></small>
+  <div class="row"><button class="b" id="bHost">Host game</button><button class="r" id="bJoin">Join friend</button><button id="bSolo">Play alone</button></div>
+  <div class="row"><button class="s" id="bImm"></button><button class="s" id="bSnd"></button></div>
+  <small id="best"></small>
+</div>
+
+<div class="screen" id="host">
+  <h2>Waiting for friend…</h2>
+  <p>Friend: same wifi, open the game, tap <b>Join friend</b></p>
+  <div id="ip"></div>
+  <small>No wifi around? Turn on hotspot on this phone and connect your friend's phone to it.</small>
+  <div class="row"><button class="b" id="bEarly">Start now (friend can join later)</button><button class="s" id="bHostBack">Back</button></div>
+</div>
+
+<div class="screen" id="join">
+  <h2 id="joinT">Looking for games…</h2>
+  <div class="row" id="found"></div>
+  <div class="row"><input id="ipIn" placeholder="or type host's number" inputmode="decimal" autocomplete="off"><button class="r" id="bIp">Join</button></div>
+  <div class="row"><button class="s" id="bJoinBack">Back</button></div>
+</div>
+
+<div class="screen" id="pause">
+  <h2 id="pauseT">Paused</h2>
+  <div class="row"><button class="b" id="bResume">Continue</button><button class="r" id="bQuit">Main menu</button></div>
+  <div class="row"><button class="s" id="bSnd2"></button></div>
+</div>
+
+<div class="screen" id="over">
+  <h2>Game over</h2>
+  <p id="overT"></p>
+  <div class="row"><button class="b" id="bAgain">Play again</button><button class="r" id="bQuit2">Main menu</button></div>
+</div>
+
+<script src="sim.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
